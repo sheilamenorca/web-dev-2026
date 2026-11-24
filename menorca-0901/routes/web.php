@@ -18,8 +18,11 @@ Route::get('/assignment', [CreateController::class, 'assignment']);
 Route::get('/calculate', [CreateController::class, 'calculate']);
 Route::get('/calculate', [ComputeController::class, 'index']);
 Route::post('/calculate', [ComputeController::class, 'compute'])->name('calculate.submit');
-Route::get('/try', [UserController::class, 'addUser']);
-Route::get('/user/all', [UserController::class, 'getAllUsers']);
+
+Route::post('/users/add', [UserController::class, 'addUser'])->name('add');
+Route::get('/users/all', [UserController::class, 'getAllUsers'])->name('user.list');
+Route::get('/users', [UserController::class, 'index']);
+
 Route::fallback([CreateController::class, 'fallback']);
 
 

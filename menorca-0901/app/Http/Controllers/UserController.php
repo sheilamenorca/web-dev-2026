@@ -7,15 +7,20 @@ use Illuminate\Support\Facades\DB;
 
 class UserController extends Controller
 {
-    public function addUser() {
+    public function addUser(Request $request ) {
         DB::table('user')->insert([
-            'last_name' => 'Menorca'
+            'last_name' => $request->input('last_name')
         ]);
-    }
+
+        return redirect()->route('user.list');    }
 
     public function getAllUsers() {
-        $result = DB::table('user')->get();
-        return $result;
+        $users = DB::table('user')->get();
+        return view('user.list', compact('users'));
+    }
+
+    public function index() {
+        return view('user.add');
     }
 
 }
