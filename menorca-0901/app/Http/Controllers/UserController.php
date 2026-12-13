@@ -20,7 +20,8 @@ class UserController extends Controller {
 
         ]);
 
-        return redirect()->route('user.list');    }
+        return redirect()->route('user.list');    
+    }
 
     public function getAllUsers() {
         //$users = DB::table('user')->get();
