@@ -5,70 +5,37 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\TrashController;
 
-Route::get('/users', [UserController::class, 'index'])
-    ->name('users.index');
 
-Route::get('/users/create', [UserController::class, 'create'])
-    ->name('users.create');
-
-Route::post('/users', [UserController::class, 'store'])
-    ->name('users.store');
-
-Route::get('/users/{user}/edit', [UserController::class, 'edit'])
-    ->name('users.edit');
-
-Route::put('/users/{user}', [UserController::class, 'update'])
-    ->name('users.update');
-
-Route::delete('/users/{user}', [UserController::class, 'destroy'])
-    ->name('users.destroy');
-
-// Blogs
-Route::get('/blogs', [BlogController::class, 'index'])
-    ->name('blogs.index');
-
-Route::get('/blogs/create', [BlogController::class, 'create'])
-    ->name('blogs.create');
-
-Route::post('/blogs', [BlogController::class, 'store'])
-    ->name('blogs.store');
-
-// Show edit blog form
-Route::get('/blogs/{blog}/edit', [BlogController::class, 'edit'])
-    ->name('blogs.edit');
-
-// Update blog
-Route::put('/blogs/{blog}', [BlogController::class, 'update'])
-    ->name('blogs.update');
-
-Route::get('/blogs/{blog}', [BlogController::class, 'show'])
-    ->name('blogs.show');
+Route::group(['prefix' => 'users', 'as' => 'users.'], function () {
+    Route::get('/', [UserController::class, 'index'])->name('index');
+    Route::get('/create', [UserController::class, 'create'])->name('create');
+    Route::post('/', [UserController::class, 'store'])->name('store');
+    Route::get('/{user}/edit', [UserController::class, 'edit'])->name('edit');
+    Route::put('/{user}', [UserController::class, 'update'])->name('update');
+    Route::delete('/{user}', [UserController::class, 'destroy'])->name('destroy');
+});
 
 
-// Add comment
-Route::post('/blogs/{blog}/comments', [BlogController::class, 'storeComment'])
-    ->name('comments.store');
+Route::group(['prefix' => 'blogs', 'as' => 'blogs.'], function () {
+    Route::get('/', [BlogController::class, 'index'])->name('index');
+    Route::get('/create', [BlogController::class, 'create'])->name('create');
+    Route::post('/', [BlogController::class, 'store'])->name('store');
+    Route::get('/{blog}/edit', [BlogController::class, 'edit'])->name('edit');
+    Route::put('/{blog}', [BlogController::class, 'update'])->name('update');
+    Route::get('/{blog}', [BlogController::class, 'show'])->name('show');
+    Route::delete('/{blog}', [BlogController::class, 'destroy'])->name('destroy');
+});
 
-// Delete comment
-Route::delete('/blogs/{blog}/comments/{comment}', [BlogController::class, 'destroyComment'])
-    ->name('comments.destroy');
+Route::group(['prefix' => 'blogs/{blog}/comments', 'as' => 'comments.'], function () {
+    Route::post('/', [BlogController::class, 'storeComment'])->name('store');
+    Route::delete('/{comment}', [BlogController::class, 'destroyComment'])->name('destroy');
+});
 
-// Move blog to Trash
-Route::delete('/blogs/{blog}', [BlogController::class, 'destroy'])
-    ->name('blogs.destroy');
 
-// Trash
-Route::get('/trash', [TrashController::class, 'index'])
-    ->name('trash.index');
-
-Route::patch('/trash/users/{id}/restore', [TrashController::class, 'restoreUser'])
-    ->name('trash.users.restore');
-
-Route::delete('/trash/users/{id}', [TrashController::class, 'forceDeleteUser'])
-    ->name('trash.users.delete');
-
-Route::patch('/trash/blogs/{id}/restore', [TrashController::class, 'restoreBlog'])
-    ->name('trash.blogs.restore');
-
-Route::delete('/trash/blogs/{id}', [TrashController::class, 'forceDeleteBlog'])
-    ->name('trash.blogs.delete');
+Route::group(['prefix' => 'trash', 'as' => 'trash.'], function () {
+    Route::get('/', [TrashController::class, 'index'])->name('index');
+    Route::patch('/users/{id}/restore', [TrashController::class, 'restoreUser'])->name('users.restore');
+    Route::delete('/users/{id}', [TrashController::class, 'forceDeleteUser'])->name('users.delete');
+    Route::patch('/blogs/{id}/restore', [TrashController::class, 'restoreBlog'])->name('blogs.restore');
+    Route::delete('/blogs/{id}', [TrashController::class, 'forceDeleteBlog'])->name('blogs.delete');
+});

@@ -8,7 +8,6 @@ use Illuminate\Support\Facades\DB;
 
 class TrashController extends Controller
 {
-    // Display deleted users and blogs
     public function index()
     {
         $users = User::onlyTrashed()
@@ -23,7 +22,6 @@ class TrashController extends Controller
         return view('trash.list', compact('users', 'blogs'));
     }
 
-    // Restore deleted user
     public function restoreUser($id)
     {
         $user = User::onlyTrashed()->findOrFail($id);
@@ -35,21 +33,18 @@ class TrashController extends Controller
             ->with('success', 'User restored successfully.');
     }
 
-    // Permanently delete user and their blogs
     public function forceDeleteUser($id)
     {
         $user = User::onlyTrashed()->findOrFail($id);
 
         DB::transaction(function () use ($user) {
 
-            // Permanently delete all blogs owned by this user
             $blogs = $user->blogs()->withTrashed()->get();
 
             foreach ($blogs as $blog) {
                 $blog->forceDelete();
             }
 
-            // Permanently delete the user
             $user->forceDelete();
         });
 
@@ -58,7 +53,6 @@ class TrashController extends Controller
             ->with('success', 'User permanently deleted.');
     }
 
-    // Restore deleted blog
     public function restoreBlog($id)
     {
         $blog = Blog::onlyTrashed()->findOrFail($id);
@@ -70,7 +64,6 @@ class TrashController extends Controller
             ->with('success', 'Blog restored successfully.');
     }
 
-    // Permanently delete blog
     public function forceDeleteBlog($id)
     {
         $blog = Blog::onlyTrashed()->findOrFail($id);
